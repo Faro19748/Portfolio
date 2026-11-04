@@ -194,6 +194,14 @@ function initAll() {
         nextId:       'proj3-next',
         dotsSelector: '#proj3-dots .gallery-dot'
     });
+
+    setupProjectSlider({
+        images:       ['Pic/Bl1.png', 'Pic/Bl2.png', 'Pic/Bl3.png'],
+        imgId:        'project4-img',
+        prevId:       'proj4-prev',
+        nextId:       'proj4-next',
+        dotsSelector: '#proj4-dots .gallery-dot'
+    });
 }
 
 document.addEventListener('DOMContentLoaded', initAll);
