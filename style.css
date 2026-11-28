@@ -139,26 +139,10 @@ body::after {
     overflow: hidden;
 }
 
-.bento-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--primary-gradient);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
 .bento-card:hover {
     transform: translateY(-4px);
     border-color: var(--card-border-hover);
     box-shadow: var(--card-shadow-hover);
-}
-
-.bento-card:hover::before {
-    opacity: 1;
 }
 
 .card-header-badge {
