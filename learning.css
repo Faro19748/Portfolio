@@ -35,7 +35,6 @@
 
 .learning-item:hover {
     background: var(--card-bg-hover);
-    border-color: var(--card-border-hover);
     transform: translateX(4px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
 }

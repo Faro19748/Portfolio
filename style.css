@@ -145,6 +145,44 @@ body::after {
     box-shadow: var(--card-shadow-hover);
 }
 
+/* 4-Corner Hover Selection Border for Contact & Learning Items */
+.contact-item {
+    --corner-radius: 17px;
+}
+
+.learning-item {
+    --corner-radius: 19px;
+}
+
+.contact-item::before,
+.learning-item::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: var(--corner-radius);
+    border: 2px solid var(--primary-accent);
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    -webkit-mask:
+        linear-gradient(#000 0 0) top left / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) top right / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) bottom left / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) bottom right / 22px 22px no-repeat;
+    mask:
+        linear-gradient(#000 0 0) top left / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) top right / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) bottom left / 22px 22px no-repeat,
+        linear-gradient(#000 0 0) bottom right / 22px 22px no-repeat;
+}
+
+.contact-item:hover::before,
+.learning-item:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
 .card-header-badge {
     display: inline-flex;
     align-items: center;
@@ -376,10 +414,26 @@ body::after {
     transform: translateY(-4px) scale(1);
 }
 
+/* Project cards slide in from right to left */
+.project-card.scroll-reveal {
+    transform: translateX(64px);
+}
+
+.project-card.scroll-reveal.is-visible {
+    transform: translateX(0);
+}
+
+.project-card.scroll-reveal.is-visible:hover {
+    transform: translateY(-4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .scroll-reveal,
     .scroll-reveal.is-visible,
-    .scroll-reveal.is-visible:hover {
+    .scroll-reveal.is-visible:hover,
+    .project-card.scroll-reveal,
+    .project-card.scroll-reveal.is-visible,
+    .project-card.scroll-reveal.is-visible:hover {
         opacity: 1;
         transform: none;
         transition: none;
