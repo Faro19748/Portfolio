@@ -105,7 +105,7 @@
     color: #ffffff;
     background: var(--primary-gradient);
     border: none;
-    box-shadow: 0 4px 14px var(--primary-glow);
+    box-shadow: none;
     padding: 6px 18px;
     cursor: default;
 }
@@ -162,13 +162,13 @@
     width: 100%;
     min-height: 82px;
     transition: var(--transition-smooth);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    box-shadow: none;
 }
 
 .skill-item:hover {
     transform: translateY(-4px);
     border-color: var(--card-border-hover);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
 }
 
 .skill-item img,
