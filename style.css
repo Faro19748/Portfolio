@@ -25,12 +25,18 @@
     --card-shadow: 0 10px 30px -8px rgba(110, 71, 38, 0.08), 0 2px 10px rgba(0, 0, 0, 0.03);
     --card-shadow-hover: 0 20px 40px -12px rgba(110, 71, 38, 0.16), 0 4px 16px rgba(0, 0, 0, 0.06);
 
+    --surface-subtle: rgba(120, 85, 50, 0.04);
+    --surface-panel: rgba(120, 85, 50, 0.03);
+    --surface-control: rgba(120, 85, 50, 0.05);
+    --surface-hover: rgba(120, 85, 50, 0.08);
+
     --text-primary: #211911;
     --text-secondary: #5e5244;
     --text-muted: #8c7e6e;
+    --text-on-primary: #ffffff;
 
     --primary-accent: #a06942;
-    --primary-gradient: linear-gradient(135deg, #d97724, #b3531b);
+    --primary-gradient: #a47f59fe;
     --primary-glow: rgba(217, 119, 36, 0.25);
 
     --badge-bg: rgba(196, 104, 36, 0.1);
@@ -39,6 +45,9 @@
 
     --header-line: #b6825d;
     --header-line-sub: rgba(196, 104, 36, 0.25);
+
+    --gallery-bg: #0c0e14;
+    --gallery-btn-bg: rgba(255, 255, 255, 0.85);
 
     --glass-blur: blur(16px);
     --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);

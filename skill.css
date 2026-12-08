@@ -32,7 +32,7 @@
     width: 100%;
     user-select: none;
     padding: 4px;
-    background: rgba(120, 85, 50, 0.05);
+    background: var(--surface-control);
     border: 1px solid var(--card-border);
     border-radius: 999px;
 }
@@ -96,14 +96,14 @@
 .rotator-item.next:hover {
     opacity: 1;
     color: var(--text-primary);
-    background: rgba(120, 85, 50, 0.08);
+    background: var(--surface-hover);
 }
 
 .rotator-item.active {
     font-size: 0.88rem;
     font-weight: 700;
-    color: #ffffff;
-    background: #a47f59fe;
+    color: var(--text-on-primary);
+    background: var(--primary-gradient);
     border: none;
     box-shadow: none;
     padding: 6px 18px;
@@ -113,7 +113,7 @@
 /* Skill Content Panels */
 .skill-panels {
     width: 100%;
-    background: rgba(120, 85, 50, 0.03);
+    background: var(--surface-panel);
     border: 1px solid var(--card-border);
     border-radius: 18px;
     padding: 22px 18px;

@@ -29,7 +29,7 @@
     border-radius: 14px;
     text-decoration: none;
     color: inherit;
-    background: rgba(120, 85, 50, 0.04);
+    background: var(--surface-subtle);
     border: 1px solid transparent;
     transition: var(--transition-smooth);
     position: relative;
