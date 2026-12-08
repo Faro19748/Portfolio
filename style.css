@@ -29,7 +29,7 @@
     --text-secondary: #5e5244;
     --text-muted: #8c7e6e;
 
-    --primary-accent: #c46824;
+    --primary-accent: #a06942;
     --primary-gradient: linear-gradient(135deg, #d97724, #b3531b);
     --primary-glow: rgba(217, 119, 36, 0.25);
 
@@ -37,7 +37,7 @@
     --badge-border: rgba(196, 104, 36, 0.22);
     --badge-text: #96470e;
 
-    --header-line: #c46824;
+    --header-line: #b6825d;
     --header-line-sub: rgba(196, 104, 36, 0.25);
 
     --glass-blur: blur(16px);
@@ -57,6 +57,8 @@ html {
     scroll-behavior: smooth;
     background-color: var(--bg-base);
     color: var(--text-primary);
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -64,7 +66,7 @@ body {
     max-width: 1200px;
     padding: 40px 24px 70px 24px;
     font-family: 'Outfit', 'Plus Jakarta Sans', 'Mali', sans-serif;
-    background-color: var(--bg-base);
+    /*background-color: var(--bg-base);*/
     color: var(--text-primary);
     min-height: 100vh;
     position: relative;
@@ -414,9 +416,11 @@ body::after {
     transform: translateY(-4px) scale(1);
 }
 
-/* Project cards slide in from right to left */
+/* Project cards slide in from the right edge of the screen */
 .project-card.scroll-reveal {
-    transform: translateX(64px);
+    transform: translateX(100vw);
+    transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card.scroll-reveal.is-visible {
@@ -428,6 +432,7 @@ body::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .scroll-reveal,
     .scroll-reveal.is-visible,
     .scroll-reveal.is-visible:hover,

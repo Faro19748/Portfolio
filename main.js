@@ -168,29 +168,56 @@ function initLightbox() {
 // SCROLL REVEAL
 // ==========================================
 function initScrollReveal() {
-    const cards = document.querySelectorAll('.bento-card, .project-card');
+    const bentoCards = document.querySelectorAll('.bento-card');
+    const projectCards = document.querySelectorAll('.project-card');
+
     if (!('IntersectionObserver' in window)) {
-        cards.forEach(card => card.classList.add('is-visible'));
+        bentoCards.forEach(card => card.classList.add('is-visible'));
+        projectCards.forEach(card => card.classList.add('is-visible'));
         return;
     }
 
-    const observer = new IntersectionObserver((entries, currentObserver) => {
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-            } else {
-                entry.target.classList.remove('is-visible');
-            }
+            entry.target.classList.toggle('is-visible', entry.isIntersecting);
         });
     }, {
         threshold: 0.12,
         rootMargin: '0px 0px -40px 0px'
     });
 
-    cards.forEach(card => {
+    bentoCards.forEach(card => {
         card.classList.add('scroll-reveal');
         observer.observe(card);
     });
+
+    // Project cards start off-screen horizontally (translateX(100vw)),
+    // so check vertical bounds directly instead of IntersectionObserver.
+    projectCards.forEach(card => card.classList.add('scroll-reveal'));
+
+    function updateProjectVisibility() {
+        const effectiveBottom = window.innerHeight - 40;
+        projectCards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const visibleHeight = Math.min(rect.bottom, effectiveBottom) - Math.max(rect.top, 0);
+            const requiredHeight = Math.min(rect.height * 0.12, 80);
+            card.classList.toggle('is-visible', rect.height > 0 && visibleHeight >= requiredHeight);
+        });
+    }
+
+    let rafPending = false;
+    function scheduleProjectVisibility() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            updateProjectVisibility();
+        });
+    }
+
+    updateProjectVisibility();
+    window.addEventListener('scroll', scheduleProjectVisibility, { passive: true });
+    window.addEventListener('resize', scheduleProjectVisibility, { passive: true });
 }
 
 // ==========================================

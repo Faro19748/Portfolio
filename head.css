@@ -50,7 +50,7 @@
     height: 180px;
     border-radius: 50%;
     padding: 6px;
-    background: var(--primary-gradient);
+    background: #a47f59fe;
     box-shadow: none;
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -147,7 +147,7 @@
 }
 
 .hero-btn.primary {
-    background: var(--primary-gradient);
+    background: #a47f59fe;
     color: #ffffff;
     border: none;
     box-shadow: none;
