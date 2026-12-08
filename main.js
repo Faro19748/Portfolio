@@ -221,12 +221,43 @@ function initScrollReveal() {
 }
 
 // ==========================================
+// SKELETON PAGE LOADER
+// ==========================================
+function initPageSkeleton(onComplete) {
+    const minDuration = 550;
+    const maxTimeout = 2200;
+    const startTime = performance.now();
+    let finished = false;
+
+    function finish() {
+        if (finished) return;
+        finished = true;
+        document.documentElement.classList.remove('is-loading');
+        if (typeof onComplete === 'function') onComplete();
+    }
+
+    function scheduleFinish() {
+        const elapsed = performance.now() - startTime;
+        const remaining = Math.max(0, minDuration - elapsed);
+        setTimeout(finish, remaining);
+    }
+
+    if (document.readyState === 'complete') {
+        scheduleFinish();
+    } else {
+        window.addEventListener('load', scheduleFinish, { once: true });
+        setTimeout(finish, maxTimeout);
+    }
+}
+
+// ==========================================
 // INIT ALL
 // ==========================================
 function initAll() {
     initScrollReveal();
     initSkillRotator();
     initLightbox();
+    initPageSkeleton();
 
     setupProjectSlider({
         images:       ['Pic/STA1.png', 'Pic/STA2.png', 'Pic/STA3.png'],

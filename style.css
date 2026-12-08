@@ -49,6 +49,9 @@
     --gallery-bg: #0c0e14;
     --gallery-btn-bg: rgba(255, 255, 255, 0.85);
 
+    --skeleton-base: rgba(120, 85, 50, 0.1);
+    --skeleton-highlight: rgba(255, 255, 255, 0.72);
+
     --glass-blur: blur(16px);
     --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -270,9 +273,10 @@ body::after {
 }
 
 .back-to-top {
-    background: var(--card-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--card-border);
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
+    border: none;
+    box-shadow: none;
     padding: 8px 14px;
     border-radius: 10px;
     cursor: pointer;
@@ -286,8 +290,8 @@ body::after {
 }
 
 .back-to-top:hover {
-    background: var(--primary-accent);
-    color: #ffffff;
+    background: var(--primary-gradient);
+    color: var(--text-on-primary);
     transform: translateY(-2px);
 }
 
@@ -452,6 +456,139 @@ body::after {
         transform: none;
         transition: none;
     }
+}
+
+/* ==========================================
+   PAGE LOAD SKELETON STATE
+   ========================================== */
+@keyframes skeletonShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+html.is-loading body {
+    pointer-events: none;
+    user-select: none;
+}
+
+html.is-loading .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+html.is-loading .profile-image-wrapper,
+html.is-loading .head h1,
+html.is-loading .nickname-badge,
+html.is-loading .head-role,
+html.is-loading .hero-btn,
+html.is-loading .bento-card h2,
+html.is-loading .contact-icon,
+html.is-loading .contact-label,
+html.is-loading .contact-value,
+html.is-loading .learning-icon,
+html.is-loading .learning-institution,
+html.is-loading .learning-major,
+html.is-loading .learning-badge,
+html.is-loading .rotator-item,
+html.is-loading .skill-item,
+html.is-loading .project-title,
+html.is-loading .project-category-sub,
+html.is-loading .project-titles h3,
+html.is-loading .project-desc,
+html.is-loading .project-tag,
+html.is-loading .project-text,
+html.is-loading .gallery-frame,
+html.is-loading .gallery-dot {
+    color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background: linear-gradient(
+        90deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 50%,
+        var(--skeleton-base) 75%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeletonShimmer 1.4s infinite linear !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.is-loading .profile-image-wrapper,
+    html.is-loading .head h1,
+    html.is-loading .nickname-badge,
+    html.is-loading .head-role,
+    html.is-loading .hero-btn,
+    html.is-loading .bento-card h2,
+    html.is-loading .contact-icon,
+    html.is-loading .contact-label,
+    html.is-loading .contact-value,
+    html.is-loading .learning-icon,
+    html.is-loading .learning-institution,
+    html.is-loading .learning-major,
+    html.is-loading .learning-badge,
+    html.is-loading .rotator-item,
+    html.is-loading .skill-item,
+    html.is-loading .project-title,
+    html.is-loading .project-category-sub,
+    html.is-loading .project-titles h3,
+    html.is-loading .project-desc,
+    html.is-loading .project-tag,
+    html.is-loading .project-text,
+    html.is-loading .gallery-frame,
+    html.is-loading .gallery-dot {
+        animation: none !important;
+    }
+}
+
+html.is-loading .head h1,
+html.is-loading .head-role,
+html.is-loading .bento-card h2,
+html.is-loading .contact-label,
+html.is-loading .contact-value,
+html.is-loading .learning-institution,
+html.is-loading .learning-major,
+html.is-loading .project-title,
+html.is-loading .project-category-sub,
+html.is-loading .project-titles h3,
+html.is-loading .project-desc,
+html.is-loading .project-text {
+    border-radius: 10px;
+}
+
+html.is-loading .bento-card h2,
+html.is-loading .contact-label,
+html.is-loading .contact-value,
+html.is-loading .learning-institution,
+html.is-loading .learning-major,
+html.is-loading .project-titles h3,
+html.is-loading .project-desc {
+    width: fit-content;
+    max-width: 100%;
+}
+
+html.is-loading .profile-image,
+html.is-loading .gallery-frame img,
+html.is-loading .gallery-btn,
+html.is-loading .contact-icon i,
+html.is-loading .contact-action-hint,
+html.is-loading .learning-icon i,
+html.is-loading .learning-badge i,
+html.is-loading .rotator-arrow,
+html.is-loading .skill-item img,
+html.is-loading .skill-item i,
+html.is-loading .skill-item span,
+html.is-loading .project-category-sub i,
+html.is-loading .project-tag i,
+html.is-loading .title-line .line-bar,
+html.is-loading .project-card::before,
+html.is-loading .project-card::after {
+    opacity: 0 !important;
 }
 
 /* Make gallery images clickable */

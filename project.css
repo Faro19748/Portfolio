@@ -92,15 +92,27 @@
     overflow: hidden;
 }
 
-.project-card::before {
+.project-card::before,
+.project-card::after {
     content: '';
     position: absolute;
+    width: 36px;
+    height: 36px;
+    background: var(--primary-gradient);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.project-card::before {
     top: 0;
     left: 0;
-    width: 4px;
-    height: 100%;
-    background: var(--primary-gradient);
-    opacity: 0.8;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.project-card::after {
+    bottom: 0;
+    right: 0;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 .project-card:hover {
